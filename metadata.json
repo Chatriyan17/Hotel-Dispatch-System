@@ -1,0 +1,6 @@
+{
+  "name": "High-Density Dispatch System",
+  "description": "A mission-critical hospitality dispatch system designed for real-time guest request handling, dynamic trip building, and hotel server monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
