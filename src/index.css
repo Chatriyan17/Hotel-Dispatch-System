@@ -1,0 +1,423 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Tailwind v4 keys `dark:` to prefers-color-scheme by default, which ignores
+   the in-app theme toggle entirely. Bind it to the .dark class the toggle
+   writes onto <html> instead, so `dark:` utilities and the token overrides
+   below always agree. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-tv: 1280px;
+  --breakpoint-mac-air: 1280px;
+  --breakpoint-desktop: 1440px;
+  --breakpoint-wireframes: 1440px;
+  --breakpoint-mac-pro-14: 1512px;
+  --breakpoint-mac-pro-16: 1728px;
+
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+
+  /* Soft, diffuse elevation — cards lift off the canvas instead of being
+     outlined. Replaces Tailwind's tighter default shadow scale. */
+  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.04);
+  --shadow-sm: 0 2px 8px -1px rgb(16 24 40 / 0.06);
+  --shadow-md: 0 6px 16px -2px rgb(16 24 40 / 0.08);
+  --shadow-lg: 0 12px 28px -4px rgb(16 24 40 / 0.1);
+  --shadow-xl: 0 20px 40px -8px rgb(16 24 40 / 0.12);
+  --shadow-2xl: 0 28px 56px -12px rgb(16 24 40 / 0.16);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Consistent radius system — one scale used everywhere, no ad-hoc values.
+     rounded-app / rounded-panel / etc. become available as Tailwind utilities. */
+  --radius-app: 32px; /* Outer application container */
+  --radius-panel: 28px; /* Navigation panel */
+  --radius-card: 24px; /* Primary cards + modals */
+  --radius-card-sm: 20px; /* Secondary cards / widgets */
+  --radius-input: 16px; /* Inputs & dropdowns */
+  --radius-button: 14px; /* Buttons */
+  --radius-chip: 10px; /* Small chips / badges */
+
+  /* Material 3 Design Token Registrations in Tailwind mapped to Atlassian */
+  --color-m3-primary: var(--md-sys-color-primary);
+  --color-m3-on-primary: var(--md-sys-color-on-primary);
+  --color-m3-primary-container: var(--md-sys-color-primary-container);
+  --color-m3-on-primary-container: var(--md-sys-color-on-primary-container);
+
+  --color-m3-secondary: var(--md-sys-color-secondary);
+  --color-m3-on-secondary: var(--md-sys-color-on-secondary);
+  --color-m3-secondary-container: var(--md-sys-color-secondary-container);
+  --color-m3-on-secondary-container: var(--md-sys-color-on-secondary-container);
+
+  --color-m3-tertiary: var(--md-sys-color-tertiary);
+  --color-m3-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-m3-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-m3-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+
+  --color-m3-error: var(--md-sys-color-error);
+  --color-m3-on-error: var(--md-sys-color-on-error);
+  --color-m3-error-container: var(--md-sys-color-error-container);
+  --color-m3-on-error-container: var(--md-sys-color-on-error-container);
+
+  --color-m3-background: var(--md-sys-color-background);
+  --color-m3-on-background: var(--md-sys-color-on-background);
+
+  --color-m3-surface: var(--md-sys-color-surface);
+  --color-m3-on-surface: var(--md-sys-color-on-surface);
+  --color-m3-surface-variant: var(--md-sys-color-surface-variant);
+  --color-m3-on-surface-variant: var(--md-sys-color-on-surface-variant);
+
+  --color-m3-outline: var(--md-sys-color-outline);
+  --color-m3-outline-variant: var(--md-sys-color-outline-variant);
+
+  /* App shell surfaces — the merged header+servers backdrop and the inset
+     content panel that sits on it. In light mode the panel is recessed
+     (darker than the shell); in dark mode that relationship inverts, since
+     elevated surfaces read as lighter. */
+  --color-app-shell: var(--md-sys-color-app-shell);
+  --color-app-panel: var(--md-sys-color-app-panel);
+  --color-ring-track: var(--md-sys-color-ring-track);
+
+  --color-m3-surface-container: var(--md-sys-color-surface-container);
+  --color-m3-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-m3-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-m3-surface-container-highest: var(
+    --md-sys-color-surface-container-highest
+  );
+
+  /* Lock Status Palette */
+  --color-at-risk: #fee75c;
+  --color-breach: #ed4245;
+  --color-success-bg: rgba(16, 185, 129, 0.1);
+  --color-success-text: #10b981;
+
+  /* Semantic status colors for dispatch operations */
+  --color-warning: #F59E0B; /* Draws attention without panic */
+  --color-pending: #6366F1; /* Work in progress indicator */
+
+  /* Typography Scale — responsive across screen sizes */
+  /* Mobile (< 640px) */
+  --type-display-1-size: 18px;
+  --type-display-1-weight: 700;
+  --type-display-1-line: 28px;
+  --type-display-1-track: -0.45px;
+  --type-display-1-family: "Plus Jakarta Sans";
+
+  --type-heading-size: 14px;
+  --type-heading-weight: 700;
+  --type-heading-line: 14px;
+  --type-heading-track: -0.35px;
+  --type-heading-family: "Plus Jakarta Sans";
+
+  --type-heading-sm-size: 12px;
+  --type-heading-sm-weight: 600;
+  --type-heading-sm-line: 16px;
+  --type-heading-sm-track: 0px;
+  --type-heading-sm-family: "Plus Jakarta Sans";
+
+  --type-body-size: 13px;
+  --type-body-weight: 500;
+  --type-body-line: 19px;
+  --type-body-track: 0px;
+  --type-body-family: "Inter";
+
+  --type-body-sm-size: 11px;
+  --type-body-sm-weight: 500;
+  --type-body-sm-line: 15px;
+  --type-body-sm-track: 0px;
+  --type-body-sm-family: "Inter";
+
+  --type-label-size: 9px;
+  --type-label-weight: 700;
+  --type-label-line: 9px;
+  --type-label-track: 0.8px;
+  --type-label-family: "JetBrains Mono";
+
+  --type-caption-size: 5px;
+  --type-caption-weight: 500;
+  --type-caption-line: 5px;
+  --type-caption-track: 0.4px;
+  --type-caption-family: "Plus Jakarta Sans";
+}
+
+/* Tablet (640px - 1024px) */
+@media (min-width: 640px) {
+  :root {
+    --type-display-1-size: 20px;
+    --type-display-1-line: 30px;
+    --type-display-1-track: -0.5px;
+
+    --type-heading-size: 15px;
+    --type-heading-line: 15px;
+    --type-heading-track: -0.37px;
+
+    --type-heading-sm-size: 13px;
+    --type-heading-sm-line: 18px;
+
+    --type-body-size: 13px;
+    --type-body-line: 19px;
+
+    --type-body-sm-size: 11px;
+    --type-body-sm-line: 15px;
+
+    --type-label-size: 9px;
+    --type-label-track: 0.8px;
+  }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --type-display-1-size: 22px;
+    --type-display-1-line: 33px;
+    --type-display-1-track: -0.55px;
+
+    --type-heading-size: 16px;
+    --type-heading-line: 16px;
+    --type-heading-track: -0.4px;
+
+    --type-heading-sm-size: 14px;
+    --type-heading-sm-line: 20px;
+
+    --type-body-size: 14px;
+    --type-body-line: 20px;
+
+    --type-body-sm-size: 12px;
+    --type-body-sm-line: 16px;
+
+    --type-label-size: 10px;
+    --type-label-line: 10px;
+    --type-label-track: 1px;
+
+    --type-caption-size: 6px;
+    --type-caption-line: 6px;
+    --type-caption-track: 0.6px;
+  }
+}
+
+/* Material Design 3 Color Variables Mapping to Discord Design System */
+:root,
+.light {
+  color-scheme: light;
+
+  /* App shell: bright backdrop, slightly recessed inset panel */
+  --md-sys-color-app-shell: #fefefe;
+  --md-sys-color-app-panel: #f1f5f9;
+  --md-sys-color-ring-track: #e2e8f0;
+
+  /* Light theme — enterprise SaaS palette, calm and premium */
+  --md-sys-color-primary: #5B4EE8; /* Signature indigo */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ECEAFD;
+  --md-sys-color-on-primary-container: #4B3FC4;
+
+  --md-sys-color-secondary: #64748B; /* Icon grey */
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #F1F5F9;
+  --md-sys-color-on-secondary-container: #334155;
+
+  --md-sys-color-tertiary: #4CAF7D; /* Soft mint success */
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #D9F2E4;
+  --md-sys-color-on-tertiary-container: #2D6A4F;
+
+  --md-sys-color-error: #E85D75; /* Soft rose critical */
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #FFE4EA;
+  --md-sys-color-on-error-container: #B23A52;
+
+  --md-sys-color-background: #F8FAFC; /* Page background */
+  --md-sys-color-on-background: #0F172A;
+
+  --md-sys-color-surface: #FFFFFF; /* White cards */
+  --md-sys-color-on-surface: #0F172A;
+  --md-sys-color-surface-variant: #F1F5F9;
+  --md-sys-color-on-surface-variant: #64748B;
+
+  --md-sys-color-outline: #CBD5E1;
+  --md-sys-color-outline-variant: #E2E8F0;
+
+  --md-sys-color-surface-container: #F8FAFC;
+  --md-sys-color-surface-container-low: #FFFFFF;
+  --md-sys-color-surface-container-high: #F1F5F9;
+  --md-sys-color-surface-container-highest: #E2E8F0;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* App shell: deepest backdrop, inset panel lifted a step above it so the
+     merged header/servers surface still reads as distinct from the content. */
+  --md-sys-color-app-shell: #100d24;
+  --md-sys-color-app-panel: #191540;
+  --md-sys-color-ring-track: #33334d;
+
+  /* Dark dispatch theme — same palette as light mode for consistency */
+  --md-sys-color-primary: #8B7BF7; /* Brighter violet for dark background */
+  --md-sys-color-on-primary: #14102E;
+  --md-sys-color-primary-container: #4B3FC4;
+  --md-sys-color-on-primary-container: #ECEAFD;
+
+  --md-sys-color-secondary: #A5A5C0;
+  --md-sys-color-on-secondary: #14102E;
+  --md-sys-color-secondary-container: #33334D;
+  --md-sys-color-on-secondary-container: #E6E6F0;
+
+  --md-sys-color-tertiary: #6FD3A0; /* Brighter mint success */
+  --md-sys-color-on-tertiary: #10301F;
+  --md-sys-color-tertiary-container: #2D6A4F;
+  --md-sys-color-on-tertiary-container: #D9F2E4;
+
+  --md-sys-color-error: #FF8095; /* Bright rose critical */
+  --md-sys-color-on-error: #3D0D18;
+  --md-sys-color-error-container: #B23A52;
+  --md-sys-color-on-error-container: #FFE4EA;
+
+  --md-sys-color-background: #14102E; /* Deep violet-navy */
+  --md-sys-color-on-background: #F0F0F7;
+
+  --md-sys-color-surface: #1E1A3C; /* Card/surface layer */
+  --md-sys-color-on-surface: #F0F0F7;
+  --md-sys-color-surface-variant: #33334D;
+  --md-sys-color-on-surface-variant: #A5A5C0;
+
+  --md-sys-color-outline: #4A4668;
+  --md-sys-color-outline-variant: #33334D;
+
+  --md-sys-color-surface-container: #14102E;
+  --md-sys-color-surface-container-low: #1E1A3C;
+  --md-sys-color-surface-container-high: #2A2550;
+  --md-sys-color-surface-container-highest: #383163;
+}
+
+/* Theme switching.
+   Nearly every surface carries `transition-colors`/`transition-all` for hover
+   polish, but their colours resolve from custom properties that change on
+   <html>. Chrome does not reliably re-run a transition when only an *inherited*
+   custom property changes: the transition wedges mid-flight and the element
+   keeps painting the previous theme's colour indefinitely — cards stayed white
+   in dark mode. Suppressing transitions for the frame in which the theme flips
+   sidesteps it entirely, and costs nothing visually since a cross-theme colour
+   tween isn't wanted anyway. Hover/focus transitions are untouched. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Custom scrollbars for a clean Material feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+body {
+  /* Matches the app shell so overscroll/rubber-banding doesn't flash a
+     different colour than the surface behind the header.
+     No colour transition here: these values come from custom properties that
+     change on <html>, and Chrome does not reliably re-run transitions when only
+     an inherited custom property changes — the transition wedges and the
+     element keeps painting the old theme. */
+  background-color: var(--md-sys-color-app-shell);
+  color: var(--md-sys-color-on-background);
+  font-family: var(--font-sans);
+}
+
+/* M3 State Overlay Effect for buttons */
+.state-overlay {
+  position: relative;
+  overflow: hidden;
+}
+.state-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+  pointer-events: none;
+}
+.state-overlay:hover::after {
+  opacity: 0.08;
+}
+.state-overlay:active::after {
+  opacity: 0.16;
+}
+.state-overlay:focus-visible::after {
+  opacity: 0.12;
+}
+
+/* Typography utility classes */
+.type-display-1 {
+  font-family: var(--type-display-1-family);
+  font-size: var(--type-display-1-size);
+  font-weight: var(--type-display-1-weight);
+  line-height: var(--type-display-1-line);
+  letter-spacing: var(--type-display-1-track);
+}
+
+.type-heading {
+  font-family: var(--type-heading-family);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-line);
+  letter-spacing: var(--type-heading-track);
+}
+
+.type-heading-sm {
+  font-family: var(--type-heading-sm-family);
+  font-size: var(--type-heading-sm-size);
+  font-weight: var(--type-heading-sm-weight);
+  line-height: var(--type-heading-sm-line);
+  letter-spacing: var(--type-heading-sm-track);
+}
+
+.type-body {
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line);
+  letter-spacing: var(--type-body-track);
+}
+
+.type-body-sm {
+  font-family: var(--type-body-sm-family);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-line);
+  letter-spacing: var(--type-body-sm-track);
+}
+
+.type-label {
+  font-family: var(--type-label-family);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+  letter-spacing: var(--type-label-track);
+  text-transform: uppercase;
+}
+
+.type-caption {
+  font-family: var(--type-caption-family);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-caption-track);
+  text-transform: uppercase;
+}
