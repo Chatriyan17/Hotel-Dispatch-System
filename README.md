@@ -58,7 +58,6 @@ No environment variables need to be configured.
 
 ## Credits
 
-Icons are [Uicons by Flaticon](https://www.flaticon.com/uicons), which are free
-for commercial use **with attribution**. The attribution link rendered at the foot
-of the Servers column satisfies that requirement — removing it requires a Flaticon
+Icons are [Uicons by Flaticon](https://www.flaticon.com/uicons). Flaticon's free
+tier requires visible attribution; using them without it requires a Flaticon
 Premium licence.

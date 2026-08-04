@@ -215,20 +215,6 @@ export default function ServersColumn({
             </div>
           );
         })}
-
-        {/* Flaticon UIcons is free for commercial use but requires a visible
-            attribution link. Removing this needs a Flaticon Premium licence. */}
-        <p className="mt-auto pt-4 text-center text-[10px] leading-none text-m3-on-surface-variant">
-          Uicons by{" "}
-          <a
-            href="https://www.flaticon.com/uicons"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-m3-on-surface-variant"
-          >
-            Flaticon
-          </a>
-        </p>
       </div>
     </div>
   );
